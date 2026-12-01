@@ -12,7 +12,7 @@
 #
 
 PVRSRVKM_NAME = $(PVRSRV_MODNAME)
-DEVICE_MODULES_PATH = $(srctree)/../kernel/kernel_device_modules-6.6
+DEVICE_MODULES_PATH = $(srctree)/../kernel/kernel_device_modules-6.18
 
 ccflags-y += \
 	-Wno-error \

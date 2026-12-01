@@ -190,7 +190,7 @@ ccflags-y += -DGPS_DL_HAS_MCUDL_HAL_STAT=1
 $(MODULE_NAME)-objs += $(GPS_MDL_SRC_ROOT)/hal/gps_mcudl_hal_stat.o
 
 ifeq ($(CONFIG_MTK_MBRAINK_BRIDGE), m)
-# Enable mbraink interface for kernel-6.6
+# Enable mbraink interface for kernel-6.18
 #NOTDIR_DEVICE_MODULES_PATH = $(notdir $(DEVICE_MODULES_PATH))
 #KERNEL_VERSION = $(patsubst kernel_device_modules-%,%,$(NOTDIR_DEVICE_MODULES_PATH))
 #ifeq (6.6,$(word 1,$(sort 6.6 $(KERNEL_VERSION))))
