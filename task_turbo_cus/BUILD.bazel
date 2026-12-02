@@ -17,4 +17,6 @@ define_mgk_ko(
         "**/.*.o.cmd_shipped",
     ]),
     outs = ["task_turbo_v.ko",],
+    # Needs is_target_found_hook/set_td_hook from in-tree task_turbo.ko.
+    device_modules_dep = True,
 )

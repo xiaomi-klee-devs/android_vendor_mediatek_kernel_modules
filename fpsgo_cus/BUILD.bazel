@@ -19,4 +19,6 @@ define_mgk_ko(
     outs = [
         "fpsgo.ko",
     ],
+    # Needs xgf_alloc/xgf_trace from in-tree mtk_fpsgo.ko.
+    device_modules_dep = True,
 )
