@@ -48,6 +48,7 @@ ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/sched/eas/
 ccflags-y += -I$(CUR_DIR)/
 
 obj-m += task_turbo_v.o
+
 ifeq (y,$(CONFIG_ARM64))
 	task_turbo_v-y += src/task_turbo_main.o
 	ifeq (y,$(CONFIG_CFI_CLANG))
@@ -64,3 +65,10 @@ ifeq (y,$(CONFIG_ARM64))
 else
 	task_turbo_v-y += src/task_turbo_main_shell.o
 endif
+# kbuild's generic rule "$(obj)/%: $(src)/%_shipped" does not work here:
+# for external modules obj is ".", and GNU make drops the leading "./" from
+# the target pattern, which also drops the "src/" directory from the
+# prerequisite, so it looks for $(src)/<name> instead of $(src)/src/<name>.
+# Add an explicit rule for the prebuilt objects under src/.
+$(obj)/src/%: $(src)/src/%_shipped
+	$(call cmd,copy)

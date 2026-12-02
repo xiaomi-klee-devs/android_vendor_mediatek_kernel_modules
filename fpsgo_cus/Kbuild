@@ -43,6 +43,13 @@ endif
 ccflags-y += \
 	     -I$(DEVICE_MODULES_PATH)/include/ \
 
+# The generic "$(obj)/%: $(src)/%_shipped" rule in scripts/Makefile.lib does
+# not match prebuilt objects under src/ for external module builds: obj is
+# ".", so GNU make strips the leading "./" from the target pattern and also
+# drops the "src/" directory from the prerequisite.
+$(obj)/src/%: $(src)/src/%_shipped
+	$(call cmd,copy)
+
 obj-m += fpsgo.o
 fpsgo-y += src/fpsgo_main.o
 

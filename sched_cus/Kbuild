@@ -39,6 +39,15 @@ else
 LINUXINCLUDE := $(DEVCIE_MODULES_INCLUDE) $(LINUXINCLUDE)
 endif
 obj-m += scheduler_ext.o
+
+# kbuild's generic rule "$(obj)/%: $(src)/%_shipped" does not work here:
+# for external modules obj is ".", and GNU make drops the leading "./" from
+# the target pattern, which also drops the "src/" directory from the
+# prerequisite, so it looks for $(src)/<name> instead of $(src)/src/<name>.
+# Add an explicit rule for the prebuilt objects under src/.
+$(obj)/src/%: $(src)/src/%_shipped
+	$(call cmd,copy)
+
 scheduler_ext-y += src/sched_main.o
 
 KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)

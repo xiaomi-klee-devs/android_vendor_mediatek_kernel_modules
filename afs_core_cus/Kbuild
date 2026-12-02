@@ -38,6 +38,13 @@ KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
 ccflags-y += -I$(srctree)/include/
 ccflags-y += -I$(KO_CODE_PATH)/../afs_common_utils/include/
 
+# The generic "$(obj)/%: $(src)/%_shipped" rule in scripts/Makefile.lib does
+# not match prebuilt objects under src/ for external module builds: obj is
+# ".", so GNU make strips the leading "./" from the target pattern and also
+# drops the "src/" directory from the prerequisite.
+$(obj)/src/%: $(src)/src/%_shipped
+	$(call cmd,copy)
+
 obj-m += jank_detection_core.o
 jank_detection_core-y += src/jank_detection_core_init.o
 jank_detection_core-y += src/jank_detection_core.o
