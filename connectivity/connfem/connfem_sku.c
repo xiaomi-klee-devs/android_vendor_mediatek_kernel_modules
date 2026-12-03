@@ -731,9 +731,9 @@ static int cfm_sku_fem_state_populate(struct device_node *np,
 {
 	int err = 0;
 	unsigned int value = 0;
-	const __be32 *p;
 	struct property *prop;
 	unsigned int bk_cnt = 0;
+	int i;
 
 	if (!np || !cat) {
 		pr_info("fem state populate no input");
@@ -759,13 +759,15 @@ static int cfm_sku_fem_state_populate(struct device_node *np,
 		goto dt_fem_states_err;
 	}
 
-	of_property_for_each_u32(np, CFM_DT_PROP_STATES, prop, p, value) {
-		if (!p) {
-			pr_info("Error when iterating property '%s'",
-				CFM_DT_PROP_STATES);
-			goto dt_fem_states_err;
-		}
+	err = of_property_count_u32_elems(np, CFM_DT_PROP_STATES);
+	if (err < 0) {
+		pr_info("Error when iterating property '%s'",
+			CFM_DT_PROP_STATES);
+		goto dt_fem_states_err;
+	}
 
+	for (i = 0; i < err; i++) {
+		of_property_read_u32_index(np, CFM_DT_PROP_STATES, i, &value);
 		cat->op[cat->op_count] = value;
 		cat->op_count++;
 	}
@@ -791,9 +793,9 @@ int cfm_sku_fem_ctrl_pin_populate(struct device_node *np,
 		struct connfem_sku_fem_ctrlpin *ctrl_pin)
 {
 	unsigned int value = 0;
-	const __be32 *p;
 	struct property *prop;
 	unsigned int bk_cnt = 0;
+	int i, count;
 
 	if (!np || !ctrl_pin) {
 		pr_info("ctrl pin populate no input");
@@ -808,15 +810,15 @@ int cfm_sku_fem_ctrl_pin_populate(struct device_node *np,
 	}
 
 	/* Iterate pins elements and populate */
-	of_property_for_each_u32(np, CFM_DT_PROP_PINS, prop, p, value) {
-		if (!p) {
-			pr_info("Error when iterating property '%s', "
-				"idx '%d'",
-				CFM_DT_PROP_PINS,
-				ctrl_pin->count);
-			goto dt_fem_ctrl_pin_err;
-		}
+	count = of_property_count_u32_elems(np, CFM_DT_PROP_PINS);
+	if (count < 0) {
+		pr_info("Error when iterating property '%s', idx '%d'",
+			CFM_DT_PROP_PINS,
+			ctrl_pin->count);
+		goto dt_fem_ctrl_pin_err;
+	}
 
+	for (i = 0; i < count; i++) {
 		if (ctrl_pin->count >= CONNFEM_FEM_PIN_COUNT) {
 			pr_info("Over max supportable number %d of %s",
 				CONNFEM_FEM_PIN_COUNT,
@@ -825,6 +827,7 @@ int cfm_sku_fem_ctrl_pin_populate(struct device_node *np,
 		}
 
 		/* Get PIN ID */
+		of_property_read_u32_index(np, CFM_DT_PROP_PINS, i, &value);
 		ctrl_pin->id[ctrl_pin->count] = (unsigned char)value;
 		ctrl_pin->count++;
 	}

@@ -5,6 +5,7 @@
 
 #include <linux/kernel.h>
 #include <linux/module.h>
+#include <linux/version.h>
 #include <linux/errno.h>
 #include <linux/of.h>
 #include <linux/of_platform.h>
@@ -42,7 +43,11 @@ struct connfem_cdev_context {
  *		    F U N C T I O N   D E C L A R A T I O N S
  ******************************************************************************/
 static int connfem_plat_probe(struct platform_device *pdev);
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 11, 0)
+static void connfem_plat_remove(struct platform_device *pdev);
+#else
 static int connfem_plat_remove(struct platform_device *pdev);
+#endif
 static void connfem_cfg_dt_check(struct platform_device *pdev,
 		void *ctx, struct connfem_context_ops *ops);
 static enum connfem_type connfem_type_get(struct device_node *dn);
@@ -921,27 +926,43 @@ probe_end:
 	return err;
 }
 
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 11, 0)
+static void connfem_plat_remove(struct platform_device *pdev)
+#else
 static int connfem_plat_remove(struct platform_device *pdev)
+#endif
 {
 	struct connfem_context_ops *ops = NULL;
 
 	if (!of_match_device(of_match_ptr(connfem_of_ids), &pdev->dev)) {
 		pr_info("Remove, missing platform device data for '%s'",
 			pdev->name);
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 11, 0)
+		return;
+#else
 		return -EOPNOTSUPP;
+#endif
 	}
 
 	if (!connfem_ctx) {
 		pr_info("Remove, no connfem_ctx alive for '%s'",
 			pdev->name);
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 11, 0)
+		return;
+#else
 		return 0;
+#endif
 	}
 
 	ops = (struct connfem_context_ops *)connfem_ctx;
 	ops->free(connfem_ctx);
 	connfem_ctx = NULL;
 
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 11, 0)
+	return;
+#else
 	return 0;
+#endif
 }
 
 static int __init connfem_mod_init(void)
