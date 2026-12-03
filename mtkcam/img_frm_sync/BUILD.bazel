@@ -37,4 +37,5 @@ define_mgk_ko(
     ],
 
     outs = mgk_frm_sync_outs,
+    device_modules_dep = True,
 )
