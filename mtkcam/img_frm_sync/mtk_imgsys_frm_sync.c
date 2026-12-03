@@ -8,6 +8,7 @@
 #include <linux/of_device.h>
 #include <linux/pm.h>
 #include <linux/platform_device.h>
+#include <linux/version.h>
 /*include imgsys header*/
 #include "mtk_imgsys-dev.h"
 #include "mtk_imgsys_frm_sync.h"
@@ -246,7 +247,7 @@ static int mtk_imgsys_frm_sync_probe(struct platform_device *pdev)
 		dev_info(&pdev->dev, "cdev_add fail  err= %d", ret);
 		goto err_add;
 	}
-#ifdef NEW_KERNEL_API
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 4, 0)
 	frm_sync_dev->frm_sync_class = class_create("mtk_frm_sync_driver");
 #else
 	frm_sync_dev->frm_sync_class = class_create(THIS_MODULE, "mtk_frm_sync_driver");
@@ -286,7 +287,11 @@ err_alloc:
 	return ret;
 }
 
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 11, 0)
+static void mtk_imgsys_frm_sync_remove(struct platform_device *pdev)
+#else
 static int mtk_imgsys_frm_sync_remove(struct platform_device *pdev)
+#endif
 {
 	struct mtk_img_frm_sync *frm_sync_dev = platform_get_drvdata(pdev);
 
@@ -294,7 +299,11 @@ static int mtk_imgsys_frm_sync_remove(struct platform_device *pdev)
 	devm_kfree(&pdev->dev, frm_sync_dev);
 	cdev_del(&frm_sync_dev->frm_sync_cdev);
 	unregister_chrdev_region(frm_sync_dev->frm_sync_devno, 1);
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 11, 0)
+	return;
+#else
 	return 0;
+#endif
 }
 
 static const struct of_device_id mtk_imgsys_frm_sync_of_match[] = {
