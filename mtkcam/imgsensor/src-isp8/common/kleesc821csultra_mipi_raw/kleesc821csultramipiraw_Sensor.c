@@ -111,6 +111,20 @@ static struct mtk_mbus_frame_desc_entry frame_desc_cus1[] = {
 	},
 };
 
+// mode 5 : video 2176x1224@60fps (centred 16:9 crop)
+static struct mtk_mbus_frame_desc_entry frame_desc_cus2[] = {
+	{
+		.bus.csi2 = {
+			.channel = 0,
+			.data_type = 0x2b,
+			.hsize = 2176,
+			.vsize = 1224,
+			.user_data_desc = VC_STAGGER_NE,
+			.fs_seq = MTK_FRAME_DESC_FS_SEQ_ONLY_ONE,
+		},
+	},
+};
+
 static struct subdrv_mode_struct mode_struct[] = {
 	{	/* 0x12 mode 0 : preview 3264x2448@30fps */
 		.mode_setting_table = kleesc821csultra_preview_setting,
@@ -306,6 +320,45 @@ static struct subdrv_mode_struct mode_struct[] = {
 		.sensor_output_dataformat = SENSOR_OUTPUT_FORMAT_RAW_B,
 		.frame_desc = frame_desc_cus1,
 		.num_entries = ARRAY_SIZE(frame_desc_cus1),
+	},
+	{	/* 0x15 mode 5 (CUSTOM1) : video 2176x1224@60fps, centred 16:9 crop (EXPERIMENTAL) */
+		.mode_setting_table = kleesc821csultra_video_60fps_setting,
+		.mode_setting_len = ARRAY_SIZE(kleesc821csultra_video_60fps_setting),
+		.hdr_mode = HDR_NONE,
+		.raw_cnt = 1,
+		.exp_cnt = 1,
+		.pclk = 132000000,
+		.linelength = 1760,
+		.framelength = 1250,
+		.max_framerate = 600,
+		.mipi_pixel_rate = 272000000,
+		.framelength_step = 1,
+		.imgsensor_winsize_info = {
+			.full_w = 3264,
+			.full_h = 2448,
+			.x0_offset = 544,
+			.y0_offset = 612,
+			.w0_size = 2176,
+			.h0_size = 1224,
+			.scale_w = 2176,
+			.scale_h = 1224,
+			.x1_offset = 0,
+			.y1_offset = 0,
+			.w1_size = 2176,
+			.h1_size = 1224,
+			.x2_tg_offset = 0,
+			.y2_tg_offset = 0,
+			.w2_tg_size = 2176,
+			.h2_tg_size = 1224,
+		},
+		.pdaf_cap = FALSE,
+		.imgsensor_pd_info = PARAM_UNDEFINED,
+		.ae_binning_ratio = 1000,
+		.fine_integ_line = 0,
+		.delay_frame = 2,
+		.sensor_output_dataformat = SENSOR_OUTPUT_FORMAT_RAW_B,
+		.frame_desc = frame_desc_cus2,
+		.num_entries = ARRAY_SIZE(frame_desc_cus2),
 	},
 };
 
