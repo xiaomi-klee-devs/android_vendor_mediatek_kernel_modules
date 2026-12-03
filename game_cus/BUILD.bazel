@@ -19,4 +19,5 @@ define_mgk_ko(
     outs = [
         "game.ko",
     ],
+    device_modules_dep = True,
 )
