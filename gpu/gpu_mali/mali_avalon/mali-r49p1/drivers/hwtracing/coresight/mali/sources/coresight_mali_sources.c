@@ -153,7 +153,7 @@ devm_kfree_drvdata:
 	return ret;
 }
 
-int coresight_mali_sources_remove(struct platform_device *pdev)
+void coresight_mali_sources_remove(struct platform_device *pdev)
 {
 	struct coresight_mali_source_drvdata *drvdata = dev_get_drvdata(&pdev->dev);
 
@@ -164,7 +164,7 @@ int coresight_mali_sources_remove(struct platform_device *pdev)
 
 	devm_kfree(&pdev->dev, drvdata);
 
-	return 0;
+	return;
 }
 
 MODULE_AUTHOR("ARM Ltd.");

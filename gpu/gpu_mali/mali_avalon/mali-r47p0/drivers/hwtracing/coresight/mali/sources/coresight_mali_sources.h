@@ -59,7 +59,7 @@ int coresight_mali_sources_probe(struct platform_device *pdev);
  *
  * Return: 0 if success. Error code on failure.
  */
-int coresight_mali_sources_remove(struct platform_device *pdev);
+void coresight_mali_sources_remove(struct platform_device *pdev);
 
 /**
  * coresight_mali_sources_init_drvdata - Driver data initialization hook.
