@@ -37,5 +37,6 @@ define_mgk_ko(
             "**/BUILD.bazel",
             "**/*.bzl",
         ],
-    )
+    ),
+    device_modules_dep = True,
 )
