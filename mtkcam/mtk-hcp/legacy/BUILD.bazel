@@ -45,4 +45,5 @@ define_mgk_ko(
    # ],
 
     outs = mgk_hcp_outs,
+    device_modules_dep = True,
 )
