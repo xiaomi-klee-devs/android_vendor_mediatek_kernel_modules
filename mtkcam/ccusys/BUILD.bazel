@@ -17,4 +17,5 @@ define_mgk_ko(
     outs = [
         "mtk_ccuv.ko",
     ],
+    device_modules_dep = True,
 )
