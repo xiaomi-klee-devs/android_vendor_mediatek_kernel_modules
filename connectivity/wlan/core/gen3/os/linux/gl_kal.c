@@ -3896,7 +3896,7 @@ VOID kalTimeoutHandler(unsigned long arg)
 
 #if KERNEL_VERSION(4, 15, 0) <= LINUX_VERSION_CODE
 	P_GLUE_INFO_T prGlueInfo =
-		from_timer(prGlueInfo, timer, tickfn);
+		timer_container_of(prGlueInfo, timer, tickfn);
 #else
 	P_GLUE_INFO_T prGlueInfo = (P_GLUE_INFO_T)arg;
 #endif

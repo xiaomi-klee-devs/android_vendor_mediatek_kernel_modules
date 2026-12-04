@@ -3169,7 +3169,7 @@ void pcie_gen_switch_release_lock(unsigned long arg)
 {
 #if KERNEL_VERSION(4, 15, 0) <= CFG80211_VERSION_CODE
 	struct GL_HIF_INFO *prHif =
-		from_timer(prHif, timer, rGenSwitchLockTimer);
+		timer_container_of(prHif, timer, rGenSwitchLockTimer);
 	struct GLUE_INFO *prGlueInfo = (struct GLUE_INFO *)prHif->rSerTimerData;
 #else
 	struct GLUE_INFO *prGlueInfo = (struct GLUE_INFO *)arg;
