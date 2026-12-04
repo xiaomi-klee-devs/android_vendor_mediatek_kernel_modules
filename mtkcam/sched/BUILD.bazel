@@ -20,5 +20,6 @@ define_mgk_ko(
         "**/Kbuild",
         "**/Makefile",
     ]),
-    outs = mgk_sched_outs
+    outs = mgk_sched_outs,
+    device_modules_dep = True,
 )
