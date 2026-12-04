@@ -1387,8 +1387,7 @@ static int connlog_cancel_alarm_timer(void)
 }
 
 
-static enum alarmtimer_restart connlog_alarm_timer_handler(struct alarm *alarm,
-	ktime_t now)
+static void connlog_alarm_timer_handler(struct alarm *alarm, ktime_t now)
 {
 	ktime_t kt;
 	struct rtc_time tm;
@@ -1411,8 +1410,6 @@ static enum alarmtimer_restart connlog_alarm_timer_handler(struct alarm *alarm,
 	kt = ktime_set(gLogAlarm.alarm_sec, 0);
 	alarm_start_relative(&gLogAlarm.alarm_timer, kt);
 	spin_unlock_irqrestore(&gLogAlarm.alarm_lock, gLogAlarm.flags);
-
-	return ALARMTIMER_NORESTART;
 }
 
 static int connlog_alarm_init(void)
