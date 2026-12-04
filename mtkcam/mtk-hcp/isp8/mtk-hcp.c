@@ -36,6 +36,7 @@
 #include <linux/string.h>
 #include <linux/module.h>
 #include <linux/version.h>
+#include <linux/vmalloc.h>
 
 #include <aee.h>
 
@@ -2509,11 +2510,8 @@ static int mtk_hcp_probe(struct platform_device *pdev)
 		pdev->dev.dma_parms =
 			devm_kzalloc(hcp_dev->dev, sizeof(*hcp_dev->dev->dma_parms), GFP_KERNEL);
 	}
-	if (hcp_dev->dev->dma_parms) {
-		ret = dma_set_max_seg_size(hcp_dev->dev, (unsigned int)DMA_BIT_MASK(34));
-		if (ret)
-			dev_info(hcp_dev->dev, "Failed to set DMA segment size\n");
-	}
+	if (hcp_dev->dev->dma_parms)
+		dma_set_max_seg_size(hcp_dev->dev, (unsigned int)DMA_BIT_MASK(34));
 
 	atomic_set(&(hcp_dev->have_slb), 0);
     #if SMVR_DECOUPLE
@@ -2655,7 +2653,7 @@ static const struct of_device_id mtk_hcp_match[] = {
 };
 MODULE_DEVICE_TABLE(of, mtk_hcp_match);
 
-static int mtk_hcp_remove(struct platform_device *pdev)
+static void mtk_hcp_remove(struct platform_device *pdev)
 {
 
 	struct mtk_hcp *hcp_dev = platform_get_drvdata(pdev);
@@ -2686,7 +2684,6 @@ static int mtk_hcp_remove(struct platform_device *pdev)
 
     if (hcp_dbg_enable())
 	dev_dbg(&pdev->dev, "- X. hcp driver remove.\n");
-	return 0;
 }
 
 bool hcp_dbg_enable(void)
@@ -2706,6 +2703,6 @@ static struct platform_driver mtk_hcp_driver = {
 
 module_platform_driver(mtk_hcp_driver);
 
-MODULE_IMPORT_NS(DMA_BUF);
+MODULE_IMPORT_NS("DMA_BUF");
 MODULE_LICENSE("GPL v2");
 MODULE_DESCRIPTION("Mediatek hetero control process driver");

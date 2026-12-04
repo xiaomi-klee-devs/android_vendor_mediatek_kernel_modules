@@ -6,6 +6,7 @@
 #ifndef MTK_HCP_H
 #define MTK_HCP_H
 
+#include <linux/cdev.h>
 #include <linux/dma-buf.h>
 #include <linux/dma-direction.h>
 #include <linux/dma-heap.h>
