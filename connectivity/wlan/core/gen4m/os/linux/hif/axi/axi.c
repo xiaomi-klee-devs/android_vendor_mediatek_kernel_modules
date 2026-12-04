@@ -454,7 +454,7 @@ exit:
 }
 
 #if (KERNEL_VERSION(6, 11, 0) > LINUX_VERSION_CODE)
-static int mtk_axi_remove(struct platform_device *pdev)
+static void mtk_axi_remove(struct platform_device *pdev)
 #else
 static void mtk_axi_remove(struct platform_device *pdev)
 #endif

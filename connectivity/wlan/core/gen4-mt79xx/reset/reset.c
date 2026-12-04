@@ -108,7 +108,7 @@ static void removeResetEvent(uint32_t dongle_id, enum ModuleType module,
 
 #if CFG_RESETKO_SUPPORT_MULTI_CARD
 static int resetko_probe(struct platform_device *pdev);
-static int resetko_remove(struct platform_device *pdev);
+static void resetko_remove(struct platform_device *pdev);
 static bool tryRegisterModule(uint32_t bus_id, enum ModuleType module,
 				uint32_t *dongle_id);
 #endif
@@ -868,7 +868,7 @@ static int resetko_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int resetko_remove(struct platform_device *pdev)
+static void resetko_remove(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	uint32_t dongle_id;
@@ -890,7 +890,7 @@ static int resetko_remove(struct platform_device *pdev)
 		}
 	}
 
-	return 0;
+	return;
 }
 #endif
 

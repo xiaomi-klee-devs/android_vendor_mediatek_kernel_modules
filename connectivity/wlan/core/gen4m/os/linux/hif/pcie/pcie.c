@@ -1371,7 +1371,7 @@ exit:
 }
 
 #if (KERNEL_VERSION(6, 11, 0) > LINUX_VERSION_CODE)
-static int mtk_wifi_remove(struct platform_device *pdev)
+static void mtk_wifi_remove(struct platform_device *pdev)
 #else
 static void mtk_wifi_remove(struct platform_device *pdev)
 #endif
@@ -1501,7 +1501,7 @@ exit:
 }
 
 #if (KERNEL_VERSION(6, 11, 0) > LINUX_VERSION_CODE)
-static int mtk_wifi_misc_remove(struct platform_device *pdev)
+static void mtk_wifi_misc_remove(struct platform_device *pdev)
 #else
 static void mtk_wifi_misc_remove(struct platform_device *pdev)
 #endif
@@ -1625,11 +1625,11 @@ static int mtk_wifi_tx_cma_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int mtk_wifi_tx_cma_remove(struct platform_device *pdev)
+static void mtk_wifi_tx_cma_remove(struct platform_device *pdev)
 {
 	halFreeTxCmaMem(pdev);
 	platform_set_drvdata(pdev, NULL);
-	return 0;
+	return;
 }
 
 #endif /* CFG_MTK_WIFI_TX_CMA_MEM */
@@ -1716,7 +1716,7 @@ static void mtk_wifi_tx_cma_non_cache_remove(
 #endif
 	platform_set_drvdata(pdev, NULL);
 #if (KERNEL_VERSION(6, 11, 0) > LINUX_VERSION_CODE)
-	return 0;
+	return;
 #endif
 }
 #endif /* CFG_MTK_WIFI_TX_CMA_MEM_NON_CACHE */

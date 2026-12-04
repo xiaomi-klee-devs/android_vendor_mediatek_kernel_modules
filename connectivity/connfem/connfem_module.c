@@ -46,7 +46,7 @@ static int connfem_plat_probe(struct platform_device *pdev);
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 11, 0)
 static void connfem_plat_remove(struct platform_device *pdev);
 #else
-static int connfem_plat_remove(struct platform_device *pdev);
+static void connfem_plat_remove(struct platform_device *pdev);
 #endif
 static void connfem_cfg_dt_check(struct platform_device *pdev,
 		void *ctx, struct connfem_context_ops *ops);
@@ -929,7 +929,7 @@ probe_end:
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 11, 0)
 static void connfem_plat_remove(struct platform_device *pdev)
 #else
-static int connfem_plat_remove(struct platform_device *pdev)
+static void connfem_plat_remove(struct platform_device *pdev)
 #endif
 {
 	struct connfem_context_ops *ops = NULL;

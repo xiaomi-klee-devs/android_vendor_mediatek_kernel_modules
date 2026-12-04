@@ -262,11 +262,11 @@ exit:
 	return ret;
 }
 
-static int mtk_wifi_remove(struct platform_device *pdev)
+static void mtk_wifi_remove(struct platform_device *pdev)
 {
 	halFreeHifMem(pdev, WIFI_RSV_MEM_WFDMA);
 	platform_set_drvdata(pdev, NULL);
-	return 0;
+	return;
 }
 #endif  /* CFG_SUPPORT_WIFI_RSV_MEM */
 
