@@ -22,4 +22,5 @@ define_mgk_ko(
 	"eas_ext.ko",
 	"mtk_em.ko",
     ],
+    device_modules_dep = True,
 )
