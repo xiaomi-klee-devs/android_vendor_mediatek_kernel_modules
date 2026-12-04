@@ -12,6 +12,7 @@
 #include <linux/thermal.h>
 #include <linux/delay.h>
 #include <linux/version.h>
+#include <linux/vmalloc.h>
 #include "thermal_core.h"
 #include "mtk-i3c-i2c-wrap.h"
 
