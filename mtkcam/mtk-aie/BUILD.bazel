@@ -25,4 +25,5 @@ define_mgk_ko(
     ],
 
     outs = mgk_aie_outs,
+    device_modules_dep = True,
 )
