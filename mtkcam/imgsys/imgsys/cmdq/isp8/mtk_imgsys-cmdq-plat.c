@@ -2528,4 +2528,4 @@ struct imgsys_cmdq_cust_data imgsys_cmdq_data_8 = {
 	.dvfs_dbg_en = imgsys_dvfs_dbg_enable_plat8,
 	.quick_onoff_en = imgsys_quick_onoff_enable_plat8,
 };
-MODULE_IMPORT_NS(DMA_BUF);
+MODULE_IMPORT_NS("DMA_BUF");

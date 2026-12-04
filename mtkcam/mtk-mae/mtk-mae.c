@@ -2306,5 +2306,5 @@ static struct platform_driver mtk_mae_driver = {
 module_platform_driver(mtk_mae_driver);
 MODULE_AUTHOR("Ming-Hsuan Chaing <ming-hsuan.chiang@mediatek.com>");
 MODULE_LICENSE("GPL v2");
-MODULE_IMPORT_NS(DMA_BUF);
+MODULE_IMPORT_NS("DMA_BUF");
 MODULE_DESCRIPTION("Mediatek MAE driver");
