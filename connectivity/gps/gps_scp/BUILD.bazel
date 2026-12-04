@@ -8,4 +8,5 @@ package(
 
 define_mgk_ko(
     name = "gps_scp",
+    device_modules_dep = True,
 )
