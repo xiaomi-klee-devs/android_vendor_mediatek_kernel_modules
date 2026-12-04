@@ -15,4 +15,5 @@ filegroup(
 
 define_mgk_ko(
     name = "wmt_drv",
+    device_modules_dep = True,
 )
