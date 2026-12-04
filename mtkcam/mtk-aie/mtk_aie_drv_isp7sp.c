@@ -5576,4 +5576,4 @@ const struct mtk_aie_drv_ops aie_ops_isp7sp_1 = {
 	.enable_ddren = aie_enable_ddren_7sp_1,
 };
 
-MODULE_IMPORT_NS(DMA_BUF);
+MODULE_IMPORT_NS("DMA_BUF");
