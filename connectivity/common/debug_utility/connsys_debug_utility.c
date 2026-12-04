@@ -680,8 +680,7 @@ EXPORT_SYMBOL(connsys_log_blank_state_changed);
 * RETURNS
 *  void
 *****************************************************************************/
-static enum alarmtimer_restart alarm_timer_handler(struct alarm *alarm,
-	ktime_t now)
+static void alarm_timer_handler(struct alarm *alarm, ktime_t now)
 {
 	ktime_t kt;
 	struct rtc_time tm;
@@ -699,8 +698,6 @@ static enum alarmtimer_restart alarm_timer_handler(struct alarm *alarm,
 	kt = ktime_set(gDev.log_alarm.alarm_sec, 0);
 	alarm_start_relative(&gDev.log_alarm.alarm_timer, kt);
 	spin_unlock_irqrestore(&gDev.log_alarm.alarm_lock, gDev.log_alarm.flags);
-
-	return ALARMTIMER_NORESTART;
 }
 
 /*****************************************************************************
