@@ -40,4 +40,5 @@ define_mgk_ko(
         "src_spm-isp8/imgsensor-glue/imgsensor-glue_spm_isp8.ko",
         "src_spm-isp8/imgsensor_spm_isp8.ko",
     ],
+    device_modules_dep = True,
 )

@@ -17,4 +17,5 @@ define_mgk_ko(
         "//vendor/mediatek/kernel_modules/mtkcam/camsys:camsys",
         "//vendor/mediatek/kernel_modules/mtkcam/mtk-mae:mtk_mae",
     ],
+    device_modules_dep = True,
 )

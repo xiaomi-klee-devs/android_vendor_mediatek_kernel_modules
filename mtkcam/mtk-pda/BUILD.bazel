@@ -39,4 +39,5 @@ define_mgk_ko(
     ) + (
         mt6899_outs if glob(["isp_8/pda_mt6899.c"]) else []
     ) + mgk_pda_outs,
+    device_modules_dep = True,
 )

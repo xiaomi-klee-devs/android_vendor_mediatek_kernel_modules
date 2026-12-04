@@ -61,4 +61,5 @@ define_mgk_ko(
     ) + (
         mt6983_outs if glob(["isp7_1/**/mtk_cam-plat-mt6983.c"]) else []
     ) + mgk_camsys_outs,
+    device_modules_dep = True,
 )
