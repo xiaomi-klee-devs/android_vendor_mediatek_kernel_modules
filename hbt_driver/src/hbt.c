@@ -14,6 +14,18 @@
 #include <linux/dirent.h>
 #include "hbt.h"
 
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 18, 0))
+#define hbt_fd_file(f)			fd_file(f)
+#define hbt_fd_empty(f)			fd_empty(f)
+#define hbt_fd_set_pos_unlock(f)	((f).word |= FDPUT_POS_UNLOCK)
+#define hbt_fd_pos_unlock(f)		((f).word & FDPUT_POS_UNLOCK)
+#else
+#define hbt_fd_file(f)			((f).file)
+#define hbt_fd_empty(f)			(!(f).file)
+#define hbt_fd_set_pos_unlock(f)	((f).flags |= FDPUT_POS_UNLOCK)
+#define hbt_fd_pos_unlock(f)		((f).flags & FDPUT_POS_UNLOCK)
+#endif
+
 static bool is_32bit(void)
 {
 	return test_thread_flag(TIF_32BIT);
@@ -189,7 +201,7 @@ static long hbt_compat_ioctl(struct hbt_compat_ioctl __user *argp)
 		return -EFAULT;
 
 	f = fdget(args.fd);
-	if (!f.file)
+	if (hbt_fd_empty(f))
 		return -EBADF;
 
 	/*
@@ -208,13 +220,13 @@ static long hbt_compat_ioctl(struct hbt_compat_ioctl __user *argp)
 		set_32bit(true);
 	}
 
-	retval = security_file_ioctl(f.file, args.cmd, args.arg);
+	retval = security_file_ioctl(hbt_fd_file(f), args.cmd, args.arg);
 	if (retval)
 		goto out;
 
 	retval = -ENOIOCTLCMD;
-	if (f.file->f_op->compat_ioctl)
-		retval = f.file->f_op->compat_ioctl(f.file, args.cmd, args.arg);
+	if (hbt_fd_file(f)->f_op->compat_ioctl)
+		retval = hbt_fd_file(f)->f_op->compat_ioctl(hbt_fd_file(f), args.cmd, args.arg);
 
 out:
 	set_32bit(false);
@@ -346,18 +358,18 @@ static struct fd my_fdget_pos(unsigned int fd)
 {
 	struct fd f = fdget(fd);
 
-	if (f.file && (f.file->f_mode & FMODE_ATOMIC_POS)) {
-		if (file_count(f.file) > 1) {
-			f.flags |= FDPUT_POS_UNLOCK;
-			mutex_lock(&f.file->f_pos_lock);
+	if (hbt_fd_file(f) && (hbt_fd_file(f)->f_mode & FMODE_ATOMIC_POS)) {
+		if (file_count(hbt_fd_file(f)) > 1) {
+			hbt_fd_set_pos_unlock(f);
+			mutex_lock(&hbt_fd_file(f)->f_pos_lock);
 		}
 	}
 	return f;
 }
 static void my_fdput_pos(struct fd fd)
 {
-	if (fd.flags & FDPUT_POS_UNLOCK)
-		mutex_unlock(&fd.file->f_pos_lock);
+	if (hbt_fd_pos_unlock(fd))
+		mutex_unlock(&hbt_fd_file(fd)->f_pos_lock);
 	fdput(fd);
 }
 
@@ -373,7 +385,7 @@ hbt_compat_getdents64(struct hbt_compat_getdents64 __user *argp)
 		return -EFAULT;
 
 	f = my_fdget_pos(args.fd);
-	if (!f.file)
+	if (hbt_fd_empty(f))
 		return -EBADF;
 
 	set_32bit(true);
@@ -382,7 +394,7 @@ hbt_compat_getdents64(struct hbt_compat_getdents64 __user *argp)
 	buf.count = args.count;
 	buf.current_dir = (struct linux_dirent64 __user *)args.dirp;
 
-	error = iterate_dir(f.file, &buf.ctx);
+	error = iterate_dir(hbt_fd_file(f), &buf.ctx);
 	if (error >= 0)
 		error = buf.error;
 	if (buf.prev_reclen) {
@@ -412,7 +424,7 @@ static long hbt_compat_lseek(struct hbt_compat_lseek __user *argp)
 		return -EFAULT;
 
 	f = my_fdget_pos(args.fd);
-	if (!f.file)
+	if (hbt_fd_empty(f))
 		return -EBADF;
 
 	retval = -EINVAL;
@@ -420,7 +432,7 @@ static long hbt_compat_lseek(struct hbt_compat_lseek __user *argp)
 		goto out_putf;
 
 	set_32bit(true);
-	offset = vfs_llseek(f.file, args.offset, args.whence);
+	offset = vfs_llseek(hbt_fd_file(f), args.offset, args.whence);
 	set_32bit(false);
 
 	retval = (int)offset;

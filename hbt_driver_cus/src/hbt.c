@@ -13,6 +13,18 @@
 #include <linux/thread_info.h>
 #include "hbt.h"
 
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 18, 0))
+#define hbt_fd_file(f)			fd_file(f)
+#define hbt_fd_empty(f)			fd_empty(f)
+#define hbt_fd_set_pos_unlock(f)	((f).word |= FDPUT_POS_UNLOCK)
+#define hbt_fd_pos_unlock(f)		((f).word & FDPUT_POS_UNLOCK)
+#else
+#define hbt_fd_file(f)			((f).file)
+#define hbt_fd_empty(f)			(!(f).file)
+#define hbt_fd_set_pos_unlock(f)	((f).flags |= FDPUT_POS_UNLOCK)
+#define hbt_fd_pos_unlock(f)		((f).flags & FDPUT_POS_UNLOCK)
+#endif
+
 static long hbt_get_version(struct hbt_abi_version __user *argp)
 {
 	bool compat;
@@ -37,11 +49,11 @@ static long hbt_compat_ioctl(struct hbt_compat_ioctl __user *argp)
 	if (mmap_write_lock_killable(mm))
 		return 2;
 
-	if (security_file_ioctl(f.file, args.cmd, args.arg))
+	if (security_file_ioctl(hbt_fd_file(f), args.cmd, args.arg))
 		return 3;
 
 	f = fdget(args.fd);
-	if (!f.file)
+	if (hbt_fd_empty(f))
 		return -EBADF;
 
 	return 0;
