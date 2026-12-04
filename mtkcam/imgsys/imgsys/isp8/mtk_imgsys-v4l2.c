@@ -3771,7 +3771,7 @@ err_release_working_buf_pool:
 }
 EXPORT_SYMBOL(mtk_imgsys_probe);
 
-int mtk_imgsys_remove(struct platform_device *pdev)
+void mtk_imgsys_remove(struct platform_device *pdev)
 {
 	struct mtk_imgsys_dev *imgsys_dev = dev_get_drvdata(&pdev->dev);
 
@@ -3791,7 +3791,7 @@ int mtk_imgsys_remove(struct platform_device *pdev)
 		vfree(imgsys_dev->larbs);
 	vfree(imgsys_dev);
 
-	return 0;
+	return;
 }
 EXPORT_SYMBOL(mtk_imgsys_remove);
 

@@ -1742,13 +1742,13 @@ static int mtk_cam_vcore_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int mtk_cam_vcore_remove(struct platform_device *pdev)
+static void mtk_cam_vcore_remove(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 
 	pm_runtime_disable(dev);
 
-	return 0;
+	return;
 }
 
 static int mtk_cam_vcore_runtime_suspend(struct device *dev)
@@ -1911,7 +1911,7 @@ static int mtk_cam_ut_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int mtk_cam_ut_remove(struct platform_device *pdev)
+static void mtk_cam_ut_remove(struct platform_device *pdev)
 {
 	struct mtk_cam_ut *ut =
 		(struct mtk_cam_ut *)platform_get_drvdata(pdev);
@@ -1920,7 +1920,7 @@ static int mtk_cam_ut_remove(struct platform_device *pdev)
 #endif
 	cam_unreg_char_dev(ut);
 
-	return 0;
+	return;
 }
 
 static int mtk_cam_ut_pm_suspend(struct device *dev)

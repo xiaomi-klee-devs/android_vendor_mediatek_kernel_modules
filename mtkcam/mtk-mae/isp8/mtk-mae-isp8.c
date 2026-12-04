@@ -3645,10 +3645,10 @@ int mtk_mae_isp8_probe(struct platform_device *pdev)
 }
 
 
-int mtk_mae_isp8_remove(struct platform_device *pdev)
+void mtk_mae_isp8_remove(struct platform_device *pdev)
 {
 	dev_info(&pdev->dev ,"%s +-", __func__);
-	return 0;
+	return;
 }
 
 static struct mae_plat_data mae_plat_data_isp8 = {

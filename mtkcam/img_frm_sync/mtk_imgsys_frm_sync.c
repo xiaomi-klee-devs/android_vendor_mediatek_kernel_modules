@@ -290,7 +290,7 @@ err_alloc:
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 11, 0)
 static void mtk_imgsys_frm_sync_remove(struct platform_device *pdev)
 #else
-static int mtk_imgsys_frm_sync_remove(struct platform_device *pdev)
+static void mtk_imgsys_frm_sync_remove(struct platform_device *pdev)
 #endif
 {
 	struct mtk_img_frm_sync *frm_sync_dev = platform_get_drvdata(pdev);
