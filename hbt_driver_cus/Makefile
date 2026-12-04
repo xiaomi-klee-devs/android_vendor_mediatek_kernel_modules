@@ -1,7 +1,7 @@
 modules:
 	$(MAKE) -C $(KERNEL_SRC) M=$(M) $(KBUILD_OPTIONS) KBUILD_EXTRA_SYMBOLS="$(EXTRA_SYMBOLS)" $(@)
 ifneq (,$(wildcard hbt_driver/Makefile))
-	$(MAKE) -C $(KERNEL_SRC) M=$(M)/hbt_driver $(KBUILD_OPTIONS) KBUILD_EXTRA_SYMBOLS="$(EXTRA_SYMBOLS)" $(@)
+	$(MAKE) -C $(KERNEL_SRC) M=$(M)/hbt_driver MO=$(O)/$(M)/hbt_driver $(KBUILD_OPTIONS) KBUILD_EXTRA_SYMBOLS="$(EXTRA_SYMBOLS)" $(@)
 	cp -r $(O)/$(M)/hbt_driver/*.ko $(O)/$(M)/*.ko
 endif
 
