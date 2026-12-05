@@ -46,4 +46,5 @@ define_mgk_ko(
         "//vendor/mediatek/kernel_modules/connectivity/conninfra:conninfra",
         "//vendor/mediatek/kernel_modules/connectivity/connfem:connfem",
     ],
+    device_modules_dep = True,
 )
