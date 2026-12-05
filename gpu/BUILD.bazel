@@ -111,6 +111,7 @@ define_mgk_ko(
     ) + (
         mt6991_outs if glob(["mt6991/*"]) else []
     ),
+    device_modules_dep = True,
 )
 
 define_mgk_ko(
