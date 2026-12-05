@@ -28,6 +28,28 @@
 #include <mali_kbase_mem_migrate.h>
 #include <mmu/mali_kbase_mmu.h>
 
+/*
+ * Linux 6.18 removed __SetPageMovable()/__ClearPageMovable(). Driver pages can
+ * no longer register their own movable_operations: the kernel only migrates
+ * selected page types (balloon and zsmalloc). Page migration is therefore
+ * unsupported for GPU allocations on this kernel, so make the calls no-ops.
+ */
+#if (KERNEL_VERSION(6, 18, 0) <= LINUX_VERSION_CODE)
+static inline void kbase_set_page_movable(struct page *page, const void *ops)
+{
+	(void)page;
+	(void)ops;
+}
+
+static inline void kbase_clear_page_movable(struct page *page)
+{
+	(void)page;
+}
+
+#define __SetPageMovable(page, ops) kbase_set_page_movable(page, ops)
+#define __ClearPageMovable(page) kbase_clear_page_movable(page)
+#endif
+
 /* Static key used to determine if page migration is enabled or not */
 static DEFINE_STATIC_KEY_FALSE(page_migration_static_key);
 
@@ -47,7 +69,11 @@ static const struct movable_operations movable_ops;
 
 bool kbase_is_page_migration_enabled(void)
 {
+#if (KERNEL_VERSION(6, 18, 0) <= LINUX_VERSION_CODE)
+	return false;
+#else
 	return static_branch_unlikely(&page_migration_static_key);
+#endif
 }
 KBASE_EXPORT_TEST_API(kbase_is_page_migration_enabled);
 
