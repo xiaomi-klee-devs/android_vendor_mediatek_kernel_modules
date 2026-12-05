@@ -3591,9 +3591,7 @@ int mtk_imgsys_probe(struct platform_device *pdev)
 			devm_kzalloc(imgsys_dev->dev, sizeof(*pdev->dev.dma_parms), GFP_KERNEL);
 	}
 	if (pdev->dev.dma_parms) {
-		ret = dma_set_max_seg_size(imgsys_dev->dev, (unsigned int)DMA_BIT_MASK(34));
-		if (ret)
-			dev_info(imgsys_dev->dev, "Failed to set DMA segment size\n");
+		dma_set_max_seg_size(imgsys_dev->dev, (unsigned int)DMA_BIT_MASK(34));
 	}
 
 	if (of_property_read_u32_index(imgsys_dev->dev->of_node,
