@@ -1830,7 +1830,11 @@ err_free_irq_vectors:
 #endif
 
 err_free_iomap:
+#if KERNEL_VERSION(6, 18, 0) <= LINUX_VERSION_CODE
+	pcim_iounmap_region(pdev, 0);
+#else
 	pcim_iounmap_regions(pdev, BIT(0));
+#endif
 
 out:
 	DBGLOG(INIT, INFO, "mtk_pci_probe() done(%d)\n", ret);
@@ -1857,7 +1861,11 @@ static void mtk_pci_remove(struct pci_dev *pdev)
 #endif
 	pci_set_drvdata(pdev, NULL);
 	prChipInfo->CSRBaseAddress = NULL;
+#if KERNEL_VERSION(6, 18, 0) <= LINUX_VERSION_CODE
+	pcim_iounmap_region(pdev, 0);
+#else
 	pcim_iounmap_regions(pdev, BIT(0));
+#endif
 }
 
 static int mtk_pci_suspend(struct pci_dev *pdev, pm_message_t state)

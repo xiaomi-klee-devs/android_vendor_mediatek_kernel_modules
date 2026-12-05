@@ -120,7 +120,18 @@ struct HIF_MEM_OPS {
 
 #if CFG_SUPPORT_HIF_RX_NAPI
 struct HIF_NAPI_DEVICE {
+#if KERNEL_VERSION(6, 18, 0) <= LINUX_VERSION_CODE
+	struct net_device *dev;
+#else
 	struct net_device dev;
+#endif
+#ifndef HIF_NAPI_NDEV
+#if KERNEL_VERSION(6, 18, 0) <= LINUX_VERSION_CODE
+#define HIF_NAPI_NDEV(_pNapiDev)	((_pNapiDev)->dev)
+#else
+#define HIF_NAPI_NDEV(_pNapiDev)	(&(_pNapiDev)->dev)
+#endif
+#endif
 	struct napi_struct napi;
 	struct GLUE_INFO *prGlueInfo;
 	struct task_struct *napi_thread;

@@ -155,6 +155,17 @@
 #define CFG80211_VERSION_CODE LINUX_VERSION_CODE
 #endif
 
+/* Linux 6.18 passes struct wireless_dev to cfg80211 callbacks */
+#if KERNEL_VERSION(6, 18, 0) <= CFG80211_VERSION_CODE
+#define CFG80211_WDEV_PARAM	struct wireless_dev *wdev
+#define CFG80211_WDEV_TO_NDEV	struct net_device *ndev = wdev->netdev;
+#define GLUE_NAPI_DEV(g)		((g)->dummy_dev)
+#else
+#define CFG80211_WDEV_PARAM	struct net_device *ndev
+#define CFG80211_WDEV_TO_NDEV
+#define GLUE_NAPI_DEV(g)		(&(g)->dummy_dev)
+#endif
+
 #include "version.h"
 #include "config.h"
 
@@ -1042,7 +1053,11 @@ struct GLUE_INFO {
 #endif /* CFG_SUPPORT_TX_FREE_SKB_WORK */
 
 #if CFG_SUPPORT_RX_GRO
+#if KERNEL_VERSION(6, 18, 0) <= CFG80211_VERSION_CODE
+	struct net_device *dummy_dev;
+#else
 	struct net_device dummy_dev;
+#endif
 	struct napi_struct napi;
 	OS_SYSTIME tmGROFlushTimeout;
 	spinlock_t napi_spinlock;

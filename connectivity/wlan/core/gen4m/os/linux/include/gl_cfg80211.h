@@ -483,41 +483,44 @@ void mtk_cfg_del_intf_link(struct wiphy *wiphy,
 #if (CFG_ADVANCED_80211_MLO == 1) || \
 	(KERNEL_VERSION(6, 1, 0) <= CFG80211_VERSION_CODE)
 int mtk_cfg_add_key(struct wiphy *wiphy,
-		    struct net_device *ndev, int link_id, u8 key_index,
+		    CFG80211_WDEV_PARAM, int link_id, u8 key_index,
 		    bool pairwise, const u8 *mac_addr,
 		    struct key_params *params);
 int mtk_cfg_get_key(struct wiphy *wiphy,
-		    struct net_device *ndev, int link_id, u8 key_index,
+		    CFG80211_WDEV_PARAM, int link_id, u8 key_index,
 		    bool pairwise, const u8 *mac_addr, void *cookie,
 		    void (*callback)(void *cookie, struct key_params *));
 int mtk_cfg_del_key(struct wiphy *wiphy,
-		    struct net_device *ndev, int link_id, u8 key_index,
+		    CFG80211_WDEV_PARAM, int link_id, u8 key_index,
 		    bool pairwise, const u8 *mac_addr);
 int mtk_cfg_set_default_key(struct wiphy *wiphy,
 			    struct net_device *ndev, int link_id,
 			    u8 key_index, bool unicast, bool multicast);
 int mtk_cfg_set_default_mgmt_key(struct wiphy *wiphy,
-		struct net_device *ndev, int link_id, u8 key_index);
+		CFG80211_WDEV_PARAM, int link_id, u8 key_index);
 #else
 int mtk_cfg_add_key(struct wiphy *wiphy,
-		    struct net_device *ndev, u8 key_index,
+		    CFG80211_WDEV_PARAM, u8 key_index,
 		    bool pairwise, const u8 *mac_addr,
 		    struct key_params *params);
 int mtk_cfg_get_key(struct wiphy *wiphy,
-		    struct net_device *ndev, u8 key_index,
+		    CFG80211_WDEV_PARAM, u8 key_index,
 		    bool pairwise, const u8 *mac_addr, void *cookie,
 		    void (*callback)(void *cookie, struct key_params *));
 int mtk_cfg_del_key(struct wiphy *wiphy,
-		    struct net_device *ndev, u8 key_index,
+		    CFG80211_WDEV_PARAM, u8 key_index,
 		    bool pairwise, const u8 *mac_addr);
 int mtk_cfg_set_default_key(struct wiphy *wiphy,
 			    struct net_device *ndev,
 			    u8 key_index, bool unicast, bool multicast);
 int mtk_cfg_set_default_mgmt_key(struct wiphy *wiphy,
-		struct net_device *ndev, u8 key_index);
+		CFG80211_WDEV_PARAM, u8 key_index);
 #endif
 
-#if (CFG_ADVANCED_80211_MLO == 1) || \
+#if KERNEL_VERSION(6, 18, 0) <= CFG80211_VERSION_CODE
+int mtk_cfg_set_default_beacon_key(struct wiphy *wiphy,
+		struct wireless_dev *wdev, int link_id, u8 key_index);
+#elif (CFG_ADVANCED_80211_MLO == 1) || \
 	(KERNEL_VERSION(6, 1, 0) <= CFG80211_VERSION_CODE)
 int mtk_cfg_set_default_beacon_key(struct wiphy *wiphy,
 		struct net_device *ndev, int link_id, u8 key_index);
@@ -536,31 +539,31 @@ int mtk_cfg_get_channel(struct wiphy *wiphy,
 
 #if KERNEL_VERSION(3, 16, 0) <= CFG80211_VERSION_CODE
 int mtk_cfg_get_station(struct wiphy *wiphy,
-			struct net_device *ndev,
+			CFG80211_WDEV_PARAM,
 			const u8 *mac, struct station_info *sinfo);
 #else
 int mtk_cfg_get_station(struct wiphy *wiphy,
-			struct net_device *ndev,
+			CFG80211_WDEV_PARAM,
 			u8 *mac, struct station_info *sinfo);
 #endif
 
 #if CFG_SUPPORT_TDLS
 #if KERNEL_VERSION(3, 16, 0) <= CFG80211_VERSION_CODE
 int mtk_cfg_change_station(struct wiphy *wiphy,
-			   struct net_device *ndev,
+			   CFG80211_WDEV_PARAM,
 			   const u8 *mac, struct station_parameters *params);
 #else
 int mtk_cfg_change_station(struct wiphy *wiphy,
-			   struct net_device *ndev,
+			   CFG80211_WDEV_PARAM,
 			   u8 *mac, struct station_parameters *params);
 #endif
 #if KERNEL_VERSION(3, 16, 0) <= CFG80211_VERSION_CODE
 int mtk_cfg_add_station(struct wiphy *wiphy,
-			struct net_device *ndev,
+			CFG80211_WDEV_PARAM,
 			const u8 *mac, struct station_parameters *params);
 #else
 int mtk_cfg_add_station(struct wiphy *wiphy,
-			struct net_device *ndev,
+			CFG80211_WDEV_PARAM,
 			u8 *mac, struct station_parameters *params);
 #endif
 #if KERNEL_VERSION(3, 16, 0) <= CFG80211_VERSION_CODE
@@ -612,15 +615,15 @@ void mtk_tdls_cancel_channel_switch(struct wiphy *wiphy,
 
 #if KERNEL_VERSION(3, 19, 0) <= CFG80211_VERSION_CODE
 int mtk_cfg_del_station(struct wiphy *wiphy,
-			struct net_device *ndev,
+			CFG80211_WDEV_PARAM,
 			struct station_del_parameters *params);
 #elif KERNEL_VERSION(3, 16, 0) <= CFG80211_VERSION_CODE
 int mtk_cfg_del_station(struct wiphy *wiphy,
-			struct net_device *ndev,
+			CFG80211_WDEV_PARAM,
 			const u8 *mac);
 #else
 int mtk_cfg_del_station(struct wiphy *wiphy,
-			struct net_device *ndev, u8 *mac);
+			CFG80211_WDEV_PARAM, u8 *mac);
 #endif
 int mtk_cfg_scan(struct wiphy *wiphy,
 		 struct cfg80211_scan_request *request);
@@ -686,11 +689,19 @@ int mtk_cfg_resume(struct wiphy *wiphy);
 int mtk_cfg_assoc(struct wiphy *wiphy,
 		  struct net_device *ndev,
 		  struct cfg80211_assoc_request *req);
+#if KERNEL_VERSION(6, 18, 0) <= CFG80211_VERSION_CODE
+int mtk_cfg_remain_on_channel(struct wiphy *wiphy,
+			      struct wireless_dev *wdev,
+			      struct ieee80211_channel *chan,
+			      unsigned int duration, u64 *cookie,
+			      const u8 *rx_addr);
+#else
 int mtk_cfg_remain_on_channel(struct wiphy *wiphy,
 			      struct wireless_dev *wdev,
 			      struct ieee80211_channel *chan,
 			      unsigned int duration,
 			      u64 *cookie);
+#endif
 int mtk_cfg_cancel_remain_on_channel(struct wiphy *wiphy,
 				     struct wireless_dev *wdev, u64 cookie);
 uint16_t cfg80211_get_non_wfa_vendor_ie(
@@ -733,7 +744,12 @@ int mtk_cfg_testmode_cmd(struct wiphy *wiphy, void *data,
 #endif	/* CONFIG_NL80211_TESTMODE */
 
 #if (CFG_SUPPORT_DFS_MASTER == 1)
-#if KERNEL_VERSION(3, 15, 0) <= CFG80211_VERSION_CODE
+#if KERNEL_VERSION(6, 18, 0) <= CFG80211_VERSION_CODE
+int mtk_cfg_start_radar_detection(struct wiphy *wiphy,
+				  struct net_device *dev,
+				  struct cfg80211_chan_def *chandef,
+				  unsigned int cac_time_ms, int link_id);
+#elif KERNEL_VERSION(3, 15, 0) <= CFG80211_VERSION_CODE
 int mtk_cfg_start_radar_detection(struct wiphy *wiphy,
 				  struct net_device *dev,
 				  struct cfg80211_chan_def *chandef,
@@ -785,8 +801,13 @@ int mtk_cfg_stop_ap(struct wiphy *wiphy, struct net_device *dev,
 #else
 int mtk_cfg_stop_ap(struct wiphy *wiphy, struct net_device *dev);
 #endif
+#if KERNEL_VERSION(6, 18, 0) <= CFG80211_VERSION_CODE
+int mtk_cfg_set_wiphy_params(struct wiphy *wiphy, int radio_idx,
+			     u32 changed);
+#else
 int mtk_cfg_set_wiphy_params(struct wiphy *wiphy,
 			     u32 changed);
+#endif
 #if (KERNEL_VERSION(5, 19, 2) <= CFG80211_VERSION_CODE) || \
 	(CFG_ADVANCED_80211_MLO == 1)
 int mtk_cfg_set_bitrate_mask(struct wiphy *wiphy,
@@ -800,12 +821,26 @@ int mtk_cfg_set_bitrate_mask(struct wiphy *wiphy,
 			     const u8 *peer,
 			     const struct cfg80211_bitrate_mask *mask);
 #endif
+#if KERNEL_VERSION(6, 18, 0) <= CFG80211_VERSION_CODE
+int mtk_cfg_set_txpower(struct wiphy *wiphy,
+			struct wireless_dev *wdev,
+			int radio_idx,
+			enum nl80211_tx_power_setting type, int mbm);
+#else
 int mtk_cfg_set_txpower(struct wiphy *wiphy,
 			struct wireless_dev *wdev,
 			enum nl80211_tx_power_setting type, int mbm);
+#endif
+#if KERNEL_VERSION(6, 18, 0) <= CFG80211_VERSION_CODE
+int mtk_cfg_get_txpower(struct wiphy *wiphy,
+			struct wireless_dev *wdev,
+			int radio_idx, unsigned int link_id,
+			int *dbm);
+#else
 int mtk_cfg_get_txpower(struct wiphy *wiphy,
 			struct wireless_dev *wdev,
 			int *dbm);
+#endif
 #endif /* (CFG_ENABLE_WIFI_DIRECT_CFG_80211 != 0) */
 
 int mtk_cfg80211_update_ft_ies(struct wiphy *wiphy, struct net_device *dev,
@@ -813,6 +848,9 @@ int mtk_cfg80211_update_ft_ies(struct wiphy *wiphy, struct net_device *dev,
 
 #ifdef CFG_SUPPORT_SNIFFER_RADIOTAP
 int mtk_cfg80211_set_monitor_channel(struct wiphy *wiphy,
+#if KERNEL_VERSION(6, 18, 0) <= CFG80211_VERSION_CODE
+				struct net_device *dev,
+#endif
 				struct cfg80211_chan_def *chandef);
 #endif
 
