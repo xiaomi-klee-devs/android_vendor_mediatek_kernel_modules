@@ -2538,7 +2538,7 @@ static int stream_sensor(struct seninf_ctx *ctx, bool enable)
 	struct v4l2_subdev *sensor_sd = ctx->sensor_sd;
 
 	/* ensure definitely execute s_stream */
-	sensor_sd->enabled_streams = !enable;
+	sensor_sd->s_stream_enabled = !enable;
 
 	ret = v4l2_subdev_call(sensor_sd, video, s_stream, enable);
 	if (ret) {

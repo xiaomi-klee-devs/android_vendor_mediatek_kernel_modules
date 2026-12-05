@@ -3,7 +3,9 @@
 
 #include <linux/module.h>
 #include <linux/delay.h>
+#include <linux/io.h>
 #include <linux/minmax.h>
+#include <linux/vmalloc.h>
 
 #include "mtk_cam-seninf.h"
 #include "mtk_cam-seninf-if.h"

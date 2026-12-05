@@ -281,7 +281,7 @@ int mtk_ccd_put_buffer(struct mtk_ccd *ccd,
 					"Free buff = %d iova = %pad va = %p, queue_num = %d, f_count = %ld\n",
 					 buffer, &mem_buff_data->iova,
 					 mem_buff_data->va,
-					 num_buffers, atomic_long_read(&buf->dbuf->file->f_count));
+					 num_buffers, file_count(buf->dbuf->file));
 				mtk_ccd_buf_put(buf);
 				last_buffer = num_buffers - 1U;
 				if (last_buffer != buffer)

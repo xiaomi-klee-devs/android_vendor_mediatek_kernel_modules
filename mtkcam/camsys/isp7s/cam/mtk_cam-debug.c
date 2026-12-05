@@ -2,6 +2,7 @@
 //
 // Copyright (c) 2023 MediaTek Inc.
 
+#include <linux/vmalloc.h>
 #include <linux/list.h>
 #include <linux/proc_fs.h>
 

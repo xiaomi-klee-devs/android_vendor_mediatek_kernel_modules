@@ -2,6 +2,7 @@
 //
 // Copyright (c) 2019 MediaTek Inc.
 
+#include <linux/vmalloc.h>
 #include <linux/pm_runtime.h>
 #include <media/v4l2-device.h>
 #include <media/v4l2-event.h>

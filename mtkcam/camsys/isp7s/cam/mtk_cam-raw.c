@@ -1130,9 +1130,7 @@ static int mtk_raw_of_probe(struct platform_device *pdev,
 	}
 
 	if (dev->dma_parms) {
-		ret = dma_set_max_seg_size(dev, UINT_MAX);
-		if (ret)
-			dev_info(dev, "Failed to set DMA segment size\n");
+		dma_set_max_seg_size(dev, UINT_MAX);
 	}
 
 	/* base outer register */
@@ -1562,9 +1560,7 @@ static int mtk_yuv_of_probe(struct platform_device *pdev,
 	}
 
 	if (dev->dma_parms) {
-		ret = dma_set_max_seg_size(dev, UINT_MAX);
-		if (ret)
-			dev_info(dev, "Failed to set DMA segment size\n");
+		dma_set_max_seg_size(dev, UINT_MAX);
 	}
 
 	/* base outer register */
