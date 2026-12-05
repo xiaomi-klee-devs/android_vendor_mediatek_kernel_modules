@@ -8463,11 +8463,7 @@ if (DPE_dev->irq > 0) {
 	pm_runtime_enable(DPE_dev->dev);
 	if (!pm_runtime_enabled(DPE_dev->dev))
 		goto EXIT;
-	ret = dma_set_max_seg_size(DPE_dev->dev, (unsigned int)DMA_BIT_MASK(34));
-	if (ret) {
-		dev_dbg(DPE_dev->dev, "Failed to set DMA segment size\n");
-		goto EXIT;
-	}
+	dma_set_max_seg_size(DPE_dev->dev, (unsigned int)DMA_BIT_MASK(34));
 	/* Only register char driver in the 1st time */
 	if (nr_DPE_devs == 3) {
 		/* Register char driver */
