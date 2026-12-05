@@ -21,4 +21,5 @@ define_mgk_ko(
     deps = [
         "//vendor/mediatek/kernel_modules/connectivity/conninfra:conninfra",
     ],
+    device_modules_dep = True,
 )
