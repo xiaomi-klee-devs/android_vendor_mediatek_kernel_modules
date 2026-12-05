@@ -53,4 +53,5 @@ define_mgk_ko(
     ],
 
     outs = mgk_imgsys_outs,
+    device_modules_dep = True,
 )
