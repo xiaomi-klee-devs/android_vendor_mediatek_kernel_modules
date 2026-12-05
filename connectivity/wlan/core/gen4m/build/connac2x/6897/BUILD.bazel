@@ -21,4 +21,5 @@ define_mgk_ko(
         "//vendor/mediatek/kernel_modules/connectivity/wlan/adaptor/wlan_page_pool:wlan_page_pool",
         "//vendor/mediatek/kernel_modules/connectivity/wlan/adaptor/build/connac2x:wmt_chrdev_wifi_connac2",
     ],
+    device_modules_dep = True,
 )
