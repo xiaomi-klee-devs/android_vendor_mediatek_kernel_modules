@@ -41,6 +41,7 @@ define_mgk_ko(
     deps = [
         "//vendor/mediatek/kernel_modules/met_drv_v3:met_drv_v3",
     ],
+    device_modules_dep = True,
 )
 
 define_mgk_ko(
