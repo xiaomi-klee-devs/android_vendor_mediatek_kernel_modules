@@ -26,6 +26,7 @@
 #ifndef _MALISW_H_
 #define _MALISW_H_
 
+#include <linux/minmax.h>
 #include <linux/version.h>
 #include <linux/minmax.h>
 
