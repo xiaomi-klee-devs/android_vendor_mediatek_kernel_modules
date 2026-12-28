@@ -47,7 +47,7 @@ EXPORT_SYMBOL_GPL(ccd_ipi_unregister);
 
 int rpmsg_ccd_ipi_send(struct mtk_rpmsg_rproc_subdev *mtk_subdev,
 		       struct mtk_ccd_rpmsg_endpoint *mept,
-		       void *buf, unsigned int len, unsigned int wait)
+		       const void *buf, unsigned int len, unsigned int wait)
 {
 	int ret = 0;
 	struct mtk_ccd *ccd = platform_get_drvdata(mtk_subdev->pdev);

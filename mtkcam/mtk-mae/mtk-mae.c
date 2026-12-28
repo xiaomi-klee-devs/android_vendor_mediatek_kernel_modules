@@ -505,8 +505,7 @@ static void mtk_mae_hw_done(struct mtk_mae_dev *mae_dev,
 	if (dst_vbuf == NULL)
 		return;
 
-	v4l2_m2m_buf_copy_metadata(src_vbuf, dst_vbuf,
-				   V4L2_BUF_FLAG_TSTAMP_SRC_MASK);
+	v4l2_m2m_buf_copy_metadata(src_vbuf, dst_vbuf);
 	v4l2_m2m_buf_done(src_vbuf, vb_state);
 	v4l2_m2m_buf_done(dst_vbuf, vb_state);
 	v4l2_m2m_job_finish(mae_dev->m2m_dev, ctx->fh.m2m_ctx);
@@ -1195,8 +1194,6 @@ static const struct vb2_ops mtk_mae_vb2_ops = {
 	.buf_queue = mtk_mae_vb2_buf_queue,
 	.start_streaming = mtk_mae_vb2_start_streaming,
 	.stop_streaming = mtk_mae_vb2_stop_streaming,
-	.wait_prepare = vb2_ops_wait_prepare,
-	.wait_finish = vb2_ops_wait_finish,
 	.buf_request_complete = mtk_mae_vb2_request_complete,
 };
 

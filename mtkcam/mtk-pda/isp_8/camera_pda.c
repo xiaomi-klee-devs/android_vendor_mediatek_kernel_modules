@@ -3063,6 +3063,9 @@ static const struct of_device_id gpda_of_device_id[] = {
 };
 #endif
 
+/* Built into two modules: the name from Kbuild is not one identifier. */
+#undef __KBUILD_MODNAME
+#define __KBUILD_MODNAME pda_drv
 MODULE_DEVICE_TABLE(of, gpda_of_device_id);
 
 static struct platform_driver PDADriver = {

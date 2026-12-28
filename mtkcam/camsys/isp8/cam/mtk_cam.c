@@ -4533,6 +4533,13 @@ static int loop_each_engine_rms(struct mtk_cam_engines *eng,
 	return 0;
 }
 
+/* pm_runtime_put() returns nothing since 7.x */
+static int mtk_cam_rms_put(struct device *dev)
+{
+	pm_runtime_put(dev);
+	return 0;
+}
+
 int mtk_cam_pm_runtime_rms_engines(
 	struct mtk_cam_ctx *ctx, struct mtk_cam_engines *eng,
 	unsigned long engine_mask, int enable)
@@ -4546,7 +4553,7 @@ int mtk_cam_pm_runtime_rms_engines(
 		ctx->rms_disable = 0;
 	} else {
 		if (rms_freerun) {
-			loop_each_engine_rms(eng, engine_mask, pm_runtime_put, enable);
+			loop_each_engine_rms(eng, engine_mask, mtk_cam_rms_put, enable);
 			pr_info("%s:put: engine_mask:0x%lx", __func__, engine_mask);
 		}
 		ctx->rms_disable = 1;

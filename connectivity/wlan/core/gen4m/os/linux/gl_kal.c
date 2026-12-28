@@ -15691,6 +15691,12 @@ uint8_t kalNapiEnable(struct GLUE_INFO *prGlueInfo)
 
 uint8_t kalNapiDisable(struct GLUE_INFO *prGlueInfo)
 {
+#if KERNEL_VERSION(6, 14, 0) <= CFG80211_VERSION_CODE
+	/* napi_disable() needs the netdev that kalNapiUninit() frees */
+	if (!prGlueInfo->dummy_dev)
+		return 0;
+#endif
+
 	DBGLOG(RX, TRACE, "RX NAPI disable ongoing\n");
 
 	prGlueInfo->fgNapiReady = FALSE;

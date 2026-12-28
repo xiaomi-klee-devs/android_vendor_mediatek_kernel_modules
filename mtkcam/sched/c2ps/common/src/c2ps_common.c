@@ -308,7 +308,6 @@ static inline void c2ps_prefetch_curr_exec_start(struct task_struct *p)
 	prefetch(&curr->exec_start);
 }
 
-extern struct rq *task_rq_lock(struct task_struct *p, struct rq_flags *rf);
 /*
  * Return accounted runtime for the task.
  * In case the task is currently running, return the runtime plus current's

@@ -39,6 +39,7 @@
 // V4L2
 #include <media/v4l2-device.h>
 #include <media/videobuf2-v4l2.h>
+#include <media/v4l2-fh.h>
 #include <media/v4l2-ioctl.h>
 #include <linux/completion.h>
 #define KERNEL_DMA_BUFFER
@@ -316,11 +317,11 @@ static struct Tasklet_table DPE_tasklet[DPE_IRQ_TYPE_AMOUNT] = {
 static struct work_struct logWork;
 static void logPrint(struct work_struct *data);
 struct wakeup_source DPE_wake_lock;
-static DEFINE_MUTEX(gDpeMutex);
-static DEFINE_MUTEX(gDpeDequeMutex);
+static __maybe_unused DEFINE_MUTEX(gDpeMutex);
+static __maybe_unused DEFINE_MUTEX(gDpeDequeMutex);
 static DEFINE_MUTEX(MutexDPERef);
 static DEFINE_MUTEX(gFDMutex);
-static DEFINE_MUTEX(gDVSMutex);
+static __maybe_unused DEFINE_MUTEX(gDVSMutex);
 #if IS_ENABLED(CONFIG_OF)
 struct DPE_device {
 	void __iomem *regs;
@@ -575,6 +576,7 @@ struct my_callback_data {
  *
  **************************************************************/
 struct DPE_USER_INFO_STRUCT {
+	struct v4l2_fh fh;	/* must stay first, shares file->private_data */
 	pid_t Pid;
 	pid_t Tid;
 };
@@ -7949,7 +7951,7 @@ static signed int DPE_open(struct inode *pInode, struct file *pFile)
 	/*  */
 	mutex_lock(&(MutexDPERef));
 	pFile->private_data = NULL;
-	pFile->private_data = kmalloc(sizeof(struct DPE_USER_INFO_STRUCT),
+	pFile->private_data = kzalloc(sizeof(struct DPE_USER_INFO_STRUCT),
 								GFP_ATOMIC);
 	if (pFile->private_data == NULL) {
 		LOG_DBG("kmalloc failed, (proc, pid, tgid)=(%s, %d, %d)",
@@ -8227,11 +8229,25 @@ EXIT:
  ******************************************************************************/
 static int dpe_fop_open(struct file *filp)
 {
+	struct DPE_USER_INFO_STRUCT *pUserInfo;
+
 	DPE_open(NULL, filp);
+	pUserInfo = filp->private_data;
+	if (!pUserInfo)
+		return -ENOMEM;
+
+	v4l2_fh_init(&pUserInfo->fh, video_devdata(filp));
+	v4l2_fh_add(&pUserInfo->fh, filp);
 	return 0;
 }
 static int dpe_fop_release(struct file *file)
 {
+	struct DPE_USER_INFO_STRUCT *pUserInfo = file->private_data;
+
+	v4l2_fh_del(&pUserInfo->fh, file);
+	v4l2_fh_exit(&pUserInfo->fh);
+	/* v4l2_fh_del() clears it, DPE_release() still has to free it */
+	file->private_data = pUserInfo;
 	DPE_release(NULL, file);
 	return 0;
 }

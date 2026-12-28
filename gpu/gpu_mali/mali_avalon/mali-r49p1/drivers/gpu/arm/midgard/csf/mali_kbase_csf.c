@@ -3067,7 +3067,7 @@ static void handle_fatal_event(struct kbase_queue *const queue,
 #if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_DUMP)
 		mtk_common_debug(MTK_COMMON_DBG_DUMP_DB_BY_SETTING, NULL, MTK_DBG_HOOK_CSFATAL_FWINTERNAL);
 #endif /* CONFIG_MALI_MTK_DEBUG_DUMP */
-		queue_work(system_wq, &kbdev->csf.fw_error_work);
+		queue_work(system_percpu_wq, &kbdev->csf.fw_error_work);
 	} else {
 		kbase_debug_csf_fault_notify(kbdev, queue->kctx, DF_CS_FATAL);
 #if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_DUMP)
@@ -3846,7 +3846,7 @@ int kbase_csf_doorbell_mapping_init(struct kbase_device *kbdev)
 	struct file *filp;
 	int ret;
 
-	filp = shmem_file_setup("mali csf db", MAX_LFS_FILESIZE, VM_NORESERVE);
+	filp = shmem_file_setup("mali csf db", MAX_LFS_FILESIZE, mk_vma_flags(VMA_NORESERVE_BIT));
 	if (IS_ERR(filp))
 		return PTR_ERR(filp);
 
@@ -3912,7 +3912,7 @@ int kbase_csf_setup_dummy_user_reg_page(struct kbase_device *kbdev)
 
 	kbdev->csf.user_reg.filp = NULL;
 
-	filp = shmem_file_setup("mali csf user_reg", MAX_LFS_FILESIZE, VM_NORESERVE);
+	filp = shmem_file_setup("mali csf user_reg", MAX_LFS_FILESIZE, mk_vma_flags(VMA_NORESERVE_BIT));
 	if (IS_ERR(filp)) {
 		dev_err(kbdev->dev, "failed to get an unlinked file for user_reg");
 		return PTR_ERR(filp);

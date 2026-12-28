@@ -95,7 +95,7 @@ bool kbase_alloc_page_metadata(struct kbase_device *kbdev, struct page *p, dma_a
 	if (!page_md)
 		return false;
 
-	SetPagePrivate(p);
+	kbase_mark_page_private(p);
 	set_page_private(p, (unsigned long)page_md);
 	page_md->dma_addr = dma_addr;
 	page_md->status = PAGE_STATUS_SET(page_md->status, (u8)ALLOCATE_IN_PROGRESS);
@@ -155,7 +155,7 @@ static void kbase_free_page_metadata(struct kbase_device *kbdev, struct page *p,
 
 	kmem_cache_free(kbdev->page_metadata_slab, page_md);
 	set_page_private(p, 0);
-	ClearPagePrivate(p);
+	kbase_unmark_page_private(p);
 }
 
 /* This function is only called when page migration
@@ -272,7 +272,7 @@ static int kbasep_migrate_page_pt_mapped(struct page *old_page, struct page *new
 	if (ret == 0) {
 		dma_unmap_page(kbdev->dev, old_dma_addr, PAGE_SIZE, DMA_BIDIRECTIONAL);
 		__ClearPageMovable(old_page);
-		ClearPagePrivate(old_page);
+		kbase_unmark_page_private(old_page);
 		put_page(old_page);
 
 #if (KERNEL_VERSION(6, 0, 0) <= LINUX_VERSION_CODE)
@@ -288,7 +288,7 @@ static int kbasep_migrate_page_pt_mapped(struct page *old_page, struct page *new
 			spin_unlock(&page_md->migrate_lock);
 		}
 #endif
-		SetPagePrivate(new_page);
+		kbase_mark_page_private(new_page);
 		get_page(new_page);
 	} else
 		dma_unmap_page(kbdev->dev, new_dma_addr, PAGE_SIZE, DMA_BIDIRECTIONAL);
@@ -384,11 +384,11 @@ static int kbasep_migrate_page_allocated_mapped(struct page *old_page, struct pa
 	if (ret == 0) {
 		dma_unmap_page(kbdev->dev, old_dma_addr, PAGE_SIZE, DMA_BIDIRECTIONAL);
 
-		SetPagePrivate(new_page);
+		kbase_mark_page_private(new_page);
 		get_page(new_page);
 
 		/* Clear PG_movable from the old page and release reference. */
-		ClearPagePrivate(old_page);
+		kbase_unmark_page_private(old_page);
 		__ClearPageMovable(old_page);
 		put_page(old_page);
 

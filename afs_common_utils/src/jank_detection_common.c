@@ -375,7 +375,7 @@ static void find_process_exit_tracepoint(struct tracepoint *tp, void *priv) {
   }
 }
 
-void process_exit_callback(void *ignore, struct task_struct *task) {
+void process_exit_callback(void *ignore, struct task_struct *task, bool group_dead) {
   if (task->pid == detect_tgid) {
     queue_work(process_exit_wq, &process_exit_work);
   }

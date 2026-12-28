@@ -70,6 +70,7 @@
 
 #define QOS_AVERAGE_SHIFT (7)
 
+#undef field_get
 #define field_get(_mask, _reg) (((_reg) & (_mask)) >> (ffs(_mask) - 1))
 
 enum QOS_STATE {
