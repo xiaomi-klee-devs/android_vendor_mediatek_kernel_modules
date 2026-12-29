@@ -37,9 +37,9 @@ else
 endif
 
 ifneq ($(filter wlan_drv_gen4m_6989_6653%,$(_MODULE_NAME)),)
-	MODULE_PWD=../klee-mediatek-modules/connectivity/wlan/core/gen4m_mt6653
+	MODULE_PWD=$(if $(wildcard $(KERNEL_SRC)/../klee-mediatek-modules),../klee-mediatek-modules,../vendor/mediatek/kernel_modules)/connectivity/wlan/core/gen4m_mt6653
 else
-	MODULE_PWD=../klee-mediatek-modules/connectivity/wlan/core/gen4m
+	MODULE_PWD=$(if $(wildcard $(KERNEL_SRC)/../klee-mediatek-modules),../klee-mediatek-modules,../vendor/mediatek/kernel_modules)/connectivity/wlan/core/gen4m
 endif
 
 $(info gen4m depends on following symbols:[${EXTRA_SYMBOLS}])
