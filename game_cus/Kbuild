@@ -58,7 +58,7 @@ obj-m += game.o
 game-y += src/game_main.o
 
 ifeq (m,$(CONFIG_MTK_GAME))
-  ifeq (y,$(CONFIG_CFI_CLANG))
+  ifneq (,$(filter y,$(CONFIG_CFI_CLANG) $(CONFIG_CFI)))
     ifeq (y,$(CONFIG_SHADOW_CALL_STACK))
       game-y += src/game_ec_private_quark.o
       game-y += src/game_lc_private_quark.o
