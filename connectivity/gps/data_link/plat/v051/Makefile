@@ -1,8 +1,8 @@
 ifneq ($(wildcard $(KERNEL_SRC)/$(DEVICE_MODULES_REL_DIR)/Makefile.include),)
 include $(KERNEL_SRC)/$(DEVICE_MODULES_REL_DIR)/Makefile.include
-EXTRA_SYMBOLS += $(abspath $(OUT_DIR)/../klee-mediatek-modules/connectivity/conninfra/Module.symvers)
+EXTRA_SYMBOLS += $(or $(wildcard $(abspath $(OUT_DIR)/../klee-mediatek-modules/connectivity/conninfra/Module.symvers)),$(abspath $(KERNEL_SRC)/../klee-mediatek-modules/connectivity/conninfra/Module.symvers))
 else
-EXTRA_SYMBOLS += $(abspath $(O)/../klee-mediatek-modules/connectivity/conninfra/Module.symvers)
+EXTRA_SYMBOLS += $(or $(wildcard $(abspath $(O)/../klee-mediatek-modules/connectivity/conninfra/Module.symvers)),$(abspath $(KERNEL_SRC)/../klee-mediatek-modules/connectivity/conninfra/Module.symvers))
 endif
 
 export AUTOCONF_H=$(O)/include/generated/autoconf.h

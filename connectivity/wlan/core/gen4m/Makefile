@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: BSD-2-Clause
 KVERSION := $(shell uname -r)
 
-CONN_ALPS_OUT_PATH := $(wildcard $(abspath $(O)/../klee-mediatek-modules/connectivity/))
+CONN_ALPS_OUT_PATH := $(or $(wildcard $(abspath $(O)/../klee-mediatek-modules/connectivity/)),$(wildcard $(abspath $(KERNEL_SRC)/../klee-mediatek-modules/connectivity/)))
 CONNECTIVITY_OUT_PATH := $(if $(CONN_ALPS_OUT_PATH), $(CONN_ALPS_OUT_PATH), $(CONN_EAP_OUT_PATH))
 
 $(info Default out path=$(CONN_ALPS_OUT_PATH))
