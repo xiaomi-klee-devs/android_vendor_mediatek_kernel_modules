@@ -6,7 +6,7 @@ else
 LINUXINCLUDE := $(DEVCIE_MODULES_INCLUDE) $(LINUXINCLUDE)
 endif
 
-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
+KO_CODE_PATH := $(if $(KBUILD_EXTMOD),$(abspath $(src)),$(if $(filter /%,$(src)),,$(srctree)/)$(src))
 
 IMGSYS_ISP7SP_MODULE := mtk_imgsys_isp7sp
 

@@ -26,7 +26,7 @@ endif
 KBUILD_MODPOST_FAIL_ON_WARNINGS := y
 ###############################################################################
 
-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
+KO_CODE_PATH := $(if $(KBUILD_EXTMOD),$(abspath $(src)),$(if $(filter /%,$(src)),,$(srctree)/)$(src))
 $(info KO_CODE_PATH=$(KO_CODE_PATH))
 
 # ---------------------------------------------------

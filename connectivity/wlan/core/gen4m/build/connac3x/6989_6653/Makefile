@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: BSD-2-Clause
-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
+KO_CODE_PATH := $(if $(KBUILD_EXTMOD),$(abspath $(src)),$(if $(filter /%,$(src)),,$(srctree)/)$(src))
 
 _CONNAC_VER := 3_0
 _CONNAC_DENPENDENCY_SYMBOLS := wlan/adaptor_mt6653/build/connac3x_6989_6653/Module.symvers

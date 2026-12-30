@@ -1,4 +1,4 @@
-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
+KO_CODE_PATH := $(if $(KBUILD_EXTMOD),$(abspath $(src)),$(if $(filter /%,$(src)),,$(srctree)/)$(src))
 
 _CONNAC_VER := 2_0
 _MODULE_NAME := wlan_drv_gen4_mt7961

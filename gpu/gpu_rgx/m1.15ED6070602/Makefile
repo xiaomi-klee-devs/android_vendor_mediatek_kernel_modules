@@ -10,7 +10,7 @@ endif
 
 ccflags-$(CONFIG_MTK_TINYSYS_SSPM_SUPPORT) += -DSSPM_DEBUG
 
-RGX_TOP := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
+RGX_TOP := $(if $(KBUILD_EXTMOD),$(abspath $(src)),$(if $(filter /%,$(src)),,$(srctree)/)$(src))
 
 $(info [GPU_DEBUG] MTK_PLATFORM = $(MTK_PLATFORM))
 $(info [GPU_DEBUG] RGX_TOP=$(RGX_TOP))

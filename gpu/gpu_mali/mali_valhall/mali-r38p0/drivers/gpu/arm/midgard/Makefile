@@ -122,7 +122,7 @@ endif
 
 # MTK modify for Google build.sh
 # src:=$(if $(patsubst /%,,$(src)),$(srctree)/$(src),$(src))
-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
+KO_CODE_PATH := $(if $(KBUILD_EXTMOD),$(abspath $(src)),$(if $(filter /%,$(src)),,$(srctree)/)$(src))
 
 #
 # Prevent misuse when Kernel configurations are not present by default

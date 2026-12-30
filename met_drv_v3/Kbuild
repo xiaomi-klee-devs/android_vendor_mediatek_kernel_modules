@@ -1,4 +1,4 @@
-MET_ROOT_DIR := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
+MET_ROOT_DIR := $(if $(KBUILD_EXTMOD),$(abspath $(src)),$(if $(filter /%,$(src)),,$(srctree)/)$(src))
 MET_COMMON_DIR := $(wildcard $(MET_ROOT_DIR)/common)
 MET_API_DIR := $(wildcard $(MET_ROOT_DIR)/met_api)
 MET_BUILD_DEFAULT := n

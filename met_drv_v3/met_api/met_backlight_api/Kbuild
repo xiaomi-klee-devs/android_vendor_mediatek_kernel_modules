@@ -6,7 +6,7 @@ LINUXINCLUDE := $(DEVCIE_MODULES_INCLUDE) $(LINUXINCLUDE)
 endif
 
 ifneq (,$(filter $(CONFIG_MTK_MET),y m))
-ORIGIN_SRC := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
+ORIGIN_SRC := $(if $(KBUILD_EXTMOD),$(abspath $(src)),$(if $(filter /%,$(src)),,$(srctree)/)$(src))
 override src := $(ORIGIN_SRC)/../..
 
 include $(src)/Kbuild

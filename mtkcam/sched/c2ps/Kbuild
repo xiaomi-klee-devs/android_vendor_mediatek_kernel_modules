@@ -1,5 +1,5 @@
 
-C2PS_TOP := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
+C2PS_TOP := $(if $(KBUILD_EXTMOD),$(abspath $(src)),$(if $(filter /%,$(src)),,$(srctree)/)$(src))
 C2PS_COMMON_TOP = $(C2PS_TOP)/common
 C2PS_MONITOR_TOP = $(C2PS_TOP)/monitor
 C2PS_REGULATOR_TOP = $(C2PS_TOP)/regulator

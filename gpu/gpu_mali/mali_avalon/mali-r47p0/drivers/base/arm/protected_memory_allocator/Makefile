@@ -18,7 +18,7 @@
 #
 #
 
-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
+KO_CODE_PATH := $(if $(KBUILD_EXTMOD),$(abspath $(src)),$(if $(filter /%,$(src)),,$(srctree)/)$(src))
 
 ccflags-y = -I$(KO_CODE_PATH)/../../../gpu/arm/midgard/include \
             -I$(srctree)/drivers/dma-buf/heaps \
