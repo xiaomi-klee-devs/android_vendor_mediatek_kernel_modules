@@ -4,8 +4,15 @@
  */
 
 #include <linux/module.h>
+#include <linux/slab.h>
 
 #include "task_turbo_ko.h"
+
+void *kmalloc_trace(struct kmem_cache *s, gfp_t gfpflags, size_t size);
+void *kmalloc_trace(struct kmem_cache *s, gfp_t gfpflags, size_t size)
+{
+	return __kmalloc_cache_noprof(s, gfpflags, size);
+}
 
 #line __LINE__ "vendor/mediatek/kernel_modules/task_turbo_int/src/task_turbo_main.c"
 
